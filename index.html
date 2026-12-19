@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杨钊懿 · 个人信息页</title>
+<meta name="description" content="杨钊懿的个人页面：基础信息、36 款游戏经历、7 篇随笔，以及庐山、泉州、平潭、福州与北京五组摄影作品。">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23a8d8ee'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<!--
+  发布前清单（改完可删掉本注释）
+  1. 全文搜索 TODO，逐条替换为真实内容；不要留任何占位。
+  2. 联系方式已填：电话、邮箱、小红书与 B站账号（后两者点击复制）。
+  3. 单文件动态分页面：#/about、#/games、#/creations 为三大栏目，
+     #/profile、#/education、#/abilities 为基础信息内的详情，可收藏、支持后退键。
+  4. 背景图为内联 base64 JPEG（1600×900），不产生外部请求；更换时替换 body 的 background-image 即可。
+  5. 断网打开一次、浏览器窗口拖到 375px 看一次，再上线。
+-->
+<style>
+
+  :root {
+    --ink: #24414f;
+    --ink-soft: #476a7a;
+    --accent: #2f6a80;
+    --accent-deep: #3d7488;
+    --glass: rgba(255, 255, 255, .52);
+    --glass-strong: rgba(255, 255, 255, .72);
+    --glass-line: rgba(255, 255, 255, .85);
+    --shadow: 0 18px 48px rgba(49, 105, 135, .16);
+    --max: 720px;
+    --portrait: url("assets/portrait.jpg");
+    --gap: clamp(48px, 9vw, 96px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  .view[hidden] { display: none !important; }
+
+  /* 平滑滚动由路由脚本按需执行，避免与视图切换时的瞬时归零互相打架 */
+  html { scroll-behavior: auto; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    background-color: #cfeaf7;
+    background-image: url("assets/sky.jpg");
+    background-position: center top;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  h1, h2, h3, p { margin: 0; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 20;
+    background: var(--accent-deep); color: #fff; padding: 10px 18px; border-radius: 10px;
+  }
+  .skip:focus { left: 12px; top: 12px; }
+
+  .wrap { width: min(100% - 32px, var(--max)); margin-inline: auto; }
+
+  /* ---------- 顶部标题与胶囊导航 ---------- */
+  .site-header { padding-block: clamp(36px, 7vh, 72px) 24px; text-align: center; }
+  .site-title {
+    font-size: clamp(1.75rem, 5.6vw, 3rem); font-weight: 500;
+    letter-spacing: .06em; color: #335c6e; line-height: 1.3;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+    margin-bottom: clamp(24px, 4vw, 36px);
+  }
+  /* ---------- 顶部：三个分立按钮，不做成长条 ---------- */
+  .nav-tiles {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: clamp(10px, 2vw, 18px);
+  }
+  .nav-tile {
+    position: relative; overflow: hidden;
+    width: clamp(100px, 13vw, 138px); min-height: 86px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    border-radius: 22px; border: 1px solid var(--glass-line);
+    background: rgba(255, 255, 255, .5);
+    box-shadow: 0 6px 20px rgba(60, 120, 150, .12), inset 0 1px 0 rgba(255, 255, 255, .7);
+    backdrop-filter: blur(14px);
+    color: var(--ink-soft);
+    transition: transform .25s, background .25s, color .25s, border-color .25s, box-shadow .25s;
+  }
+  .nav-tile:hover {
+    transform: translateY(-3px); background: rgba(255, 255, 255, .78);
+    color: var(--ink); border-color: rgba(47, 106, 128, .34);
+    box-shadow: 0 14px 28px rgba(60, 120, 150, .18), inset 0 1px 0 rgba(255, 255, 255, .8);
+  }
+  .nav-tile:active { transform: translateY(-1px) scale(.97); }
+  .nav-tile.is-active {
+    background: #fff; color: var(--ink); border-color: #fff;
+    box-shadow: 0 10px 26px rgba(50, 105, 135, .20), inset 0 1px 0 #fff;
+  }
+  .nav-tile.is-active::after {
+    content: ""; position: absolute; left: 50%; bottom: 10px;
+    width: 18px; height: 3px; margin-left: -9px; border-radius: 999px; background: var(--accent);
+  }
+  .nav-ico { font-size: .6875rem; letter-spacing: .16em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .nav-label { font-size: .9375rem; font-weight: 600; letter-spacing: .02em; }
+
+  /* ---------- 玻璃卡片 ---------- */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    border-radius: 28px;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .65);
+    backdrop-filter: blur(20px) saturate(115%);
+    padding: clamp(28px, 5vw, 48px);
+  }
+  section { scroll-margin-top: 24px; margin-bottom: var(--gap); }
+  .eyebrow {
+    color: var(--accent); font-size: .75rem; letter-spacing: .22em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 600; letter-spacing: .03em; margin-bottom: 10px; }
+  .lede { color: var(--ink-soft); max-width: 58ch; margin-bottom: 32px; font-size: .9375rem; }
+
+  /* 待填占位：浅色玻璃上依然醒目 */
+  .todo {
+    color: #7d4e05;
+    border-bottom: 1px dashed #c08a2e;
+    background: rgba(255, 236, 186, .6);
+    padding: 0 3px; border-radius: 3px;
+  }
+  .name { color: var(--accent); }
+  /* 按钮内的占位保持可辨识，但不盖掉按钮本身 */
+  .btn .todo { color: inherit; background: rgba(255, 255, 255, .18); border-bottom-color: currentColor; }
+
+  /* ---------- 主名片 ---------- */
+  .profile { text-align: center; }
+  .avatar {
+    width: 76px; height: 76px; margin: 0 auto 18px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, .8);
+    background-image: var(--portrait);
+    background-size: cover; background-position: center 26%;
+    border: 2px solid #fff; box-shadow: 0 6px 18px rgba(60, 120, 150, .16);
+  }
+  /* 个人信息档案页：同一张照片的舒展版 */
+  .id-portrait {
+    width: 116px; height: 116px; margin: 0 auto 22px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, .8);
+    background-image: var(--portrait);
+    background-size: cover; background-position: center 26%;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 26px rgba(60, 120, 150, .20), 0 0 0 5px rgba(255, 255, 255, .38);
+  }
+  .profile .handle { color: var(--ink-soft); font-size: .8125rem; letter-spacing: .16em; margin-bottom: 8px; }
+  .profile h1 { font-size: clamp(1.5rem, 4vw, 2.125rem); font-weight: 500; letter-spacing: .04em; margin-bottom: 16px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 11px 28px; border-radius: 999px; font-size: .9375rem;
+    transition: background .2s, transform .2s, box-shadow .2s;
+  }
+  .btn-primary {
+    background: var(--accent-deep); color: #fff; font-weight: 600;
+    box-shadow: 0 8px 20px rgba(61, 116, 136, .28);
+  }
+  .btn-primary:hover { background: #2f6075; transform: translateY(-1px); }
+
+  /* ---------- 联系方式：紧凑信息格 ---------- */
+  .contact-grid { display: grid; gap: 10px; margin-top: 26px; text-align: left; }
+  @media (min-width: 640px) { .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .contact-item {
+    display: flex; flex-direction: column; gap: 3px;
+    width: 100%; padding: 13px 18px;
+    border-radius: 16px; border: 1px solid var(--glass-line);
+    background: rgba(255, 255, 255, .55);
+    font: inherit; color: inherit; text-align: left; appearance: none; cursor: pointer;
+    transition: background .2s, transform .2s, border-color .2s;
+  }
+  .contact-item:hover { background: #fff; transform: translateY(-2px); border-color: rgba(47, 106, 128, .32); }
+  .contact-k { color: var(--ink-soft); font-size: .75rem; letter-spacing: .06em; }
+  .contact-v {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    color: var(--ink); font-size: .9375rem; font-weight: 600;
+    overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+  }
+  .contact-copy { flex: none; color: var(--accent); font-size: .75rem; font-weight: 600; }
+  .contact-item.is-copied .contact-copy { color: #237a55; }
+
+  /* ---------- 日常创作：随笔合集 ---------- */
+  .creations-grid { display: grid; gap: 14px; }
+  @media (min-width: 768px) { .creations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .essay-block {
+    grid-column: 1 / -1;
+    padding: clamp(20px, 3vw, 30px);
+    border-radius: 18px; border: 1px solid var(--glass-line);
+    background: rgba(255, 255, 255, .42);
+  }
+  .essay-block h3 { margin: 0 0 4px; font-size: 1.125rem; font-weight: 600; }
+  .essay-count { color: var(--ink-soft); font-size: .75rem; letter-spacing: .06em; }
+  .essay-list { display: grid; gap: 8px; margin-top: 18px; }
+  @media (min-width: 768px) { .essay-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .essay-item {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; padding: 12px 16px;
+    border-radius: 14px; border: 1px solid rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .6);
+    font: inherit; color: inherit; text-align: left; cursor: pointer;
+    transition: transform .2s, background .2s, border-color .2s;
+  }
+  .essay-item:hover { transform: translateY(-2px); background: #fff; border-color: rgba(47, 106, 128, .3); }
+  .essay-no {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(47, 106, 128, .10); color: var(--accent);
+    font-size: .6875rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .essay-main { min-width: 0; flex: 1; }
+  .essay-title { display: block; font-size: .875rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+  .essay-sub { display: block; color: var(--ink-soft); font-size: .6875rem; letter-spacing: .04em; margin-top: 1px; }
+  .essay-arrow { flex: none; color: var(--accent); font-size: 1rem; transition: transform .2s; }
+  .essay-item:hover .essay-arrow { transform: translateX(3px); }
+
+  /* 点击后展开的阅读层 */
+  .essay-reader {
+    position: fixed; inset: 0; z-index: 90;
+    display: flex; flex-direction: column;
+    background: rgba(18, 42, 56, .82);
+    backdrop-filter: blur(10px);
+  }
+  .essay-reader[hidden] { display: none; }
+  .reader-bar {
+    flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px clamp(16px, 4vw, 32px);
+    color: #fff; font-size: .9375rem; font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, .18);
+  }
+  .reader-close {
+    flex: none; min-height: 36px; padding: 6px 16px;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4);
+    background: rgba(255, 255, 255, .12); color: #fff;
+    font: inherit; font-size: .8125rem; cursor: pointer;
+  }
+  .reader-close:hover { background: rgba(255, 255, 255, .25); }
+  .reader-scroll { flex: 1; overflow-y: auto; padding: 20px clamp(12px, 4vw, 32px) 48px; text-align: center; }
+  .reader-scroll img {
+    display: block; width: min(780px, 100%); height: auto; margin: 0 auto;
+    border-radius: 8px; box-shadow: 0 14px 44px rgba(0, 0, 0, .32);
+    background: #fff;
+  }
+  .reader-scroll img.is-wide { width: min(1200px, 100%); }
+
+  /* ---------- 日常创作：摄影分类相册 ---------- */
+  .photo-block {
+    grid-column: 1 / -1;
+    padding: clamp(20px, 3vw, 30px);
+    border-radius: 18px; border: 1px solid var(--glass-line);
+    background: rgba(255, 255, 255, .42);
+  }
+  .photo-block h3 { margin: 0 0 4px; font-size: 1.125rem; font-weight: 600; }
+  .photo-cats { display: grid; gap: 12px; margin-top: 18px; }
+  @media (min-width: 640px) { .photo-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 640px) { .photo-cat { height: 152px; } }
+  .photo-cat {
+    position: relative; overflow: hidden;
+    height: 168px; width: 100%; padding: 0;
+    border-radius: 16px; border: 1px solid rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .55);
+    font: inherit; color: #fff; text-align: left; cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .photo-cat:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(30, 70, 90, .24); }
+  .photo-cat.is-open { box-shadow: 0 0 0 2px var(--accent), 0 14px 30px rgba(30, 70, 90, .24); }
+  .photo-cat img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform .45s cubic-bezier(.22,.8,.3,1);
+  }
+  .photo-cat:hover img { transform: scale(1.06); }
+  .photo-cat::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(16, 40, 54, .72), rgba(16, 40, 54, .06) 68%);
+  }
+  .photo-cat-label { position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 1; }
+  .photo-cat-name { display: block; font-size: 1.125rem; font-weight: 600; letter-spacing: .06em; }
+  .photo-cat-count { display: block; font-size: .75rem; opacity: .85; letter-spacing: .06em; margin-top: 2px; }
+  .photo-cat-arrow { position: absolute; right: 18px; bottom: 18px; z-index: 1; font-size: 1.125rem; transition: transform .25s; }
+  .photo-cat:hover .photo-cat-arrow { transform: translateX(4px); }
+
+  .photo-panel { margin-top: 16px; }
+  .photo-panel[hidden] { display: none; }
+  .photo-panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 12px; color: var(--ink-soft); font-size: .8125rem;
+  }
+  .photo-collapse {
+    min-height: 34px; padding: 5px 14px; border-radius: 999px;
+    border: 1px solid var(--glass-line); background: rgba(255, 255, 255, .6);
+    color: var(--ink); font: inherit; font-size: .75rem; cursor: pointer;
+  }
+  .photo-collapse:hover { background: #fff; }
+  .photo-grid { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .photo-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .photo-thumb {
+    position: relative; overflow: hidden; display: block;
+    width: 100%; aspect-ratio: 1 / 1; padding: 0;
+    border-radius: 12px; border: 1px solid rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .5); cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .photo-thumb:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(30, 70, 90, .2); }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-thumb-no {
+    position: absolute; left: 7px; top: 7px; z-index: 1;
+    padding: 1px 7px; border-radius: 999px;
+    background: rgba(16, 40, 54, .6); color: #fff;
+    font-size: .625rem; font-variant-numeric: tabular-nums;
+  }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .photo-panel:not([hidden]) { animation: panelIn .32s cubic-bezier(.22,.8,.3,1) both; }
+
+  /* 相册查看层 */
+  .photo-viewer { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; background: #0e202c; }
+  .photo-viewer[hidden] { display: none; }
+  .viewer-bar {
+    flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px clamp(16px, 4vw, 32px); color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+  }
+  .viewer-title { font-size: .9375rem; font-weight: 600; }
+  .viewer-count { font-size: .75rem; opacity: .8; font-variant-numeric: tabular-nums; margin-left: 8px; }
+  .viewer-stage {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    gap: clamp(6px, 2vw, 20px); padding: clamp(10px, 3vw, 24px);
+  }
+  .viewer-stage img {
+    flex: 0 1 auto; min-width: 0; width: auto;
+    max-width: calc(100% - 116px); max-height: 100%; height: auto;
+    object-fit: contain; border-radius: 6px;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, .4);
+  }
+  .viewer-nav {
+    flex: none; width: clamp(36px, 5vw, 48px); height: clamp(36px, 5vw, 48px);
+    border-radius: 50%; border: 1px solid rgba(255, 255, 255, .4);
+    background: rgba(255, 255, 255, .12); color: #fff;
+    font: inherit; font-size: 1.25rem; cursor: pointer;
+  }
+  .viewer-nav:hover { background: rgba(255, 255, 255, .28); }
+  .viewer-nav:disabled { opacity: .3; cursor: default; }
+
+  /* ---------- 内部条目与标签 ---------- */
+  .entries { display: grid; gap: 14px; }
+  .entry {
+    background: rgba(255, 255, 255, .48);
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 18px; padding: clamp(18px, 3vw, 26px);
+    transition: background .2s, transform .2s;
+  }
+  .entry:hover { background: rgba(255, 255, 255, .7); transform: translateY(-2px); }
+  .entry-meta { color: var(--ink-soft); font-size: .75rem; letter-spacing: .08em; margin-bottom: 12px; }
+  .entry h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 10px; letter-spacing: .02em; }
+  .entry p { color: var(--ink-soft); font-size: .875rem; max-width: 62ch; }
+  .entry-link { display: inline-block; margin-top: 12px; color: var(--accent); font-size: .8125rem; font-weight: 600; }
+  .entry-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- 个人信息：档案卡式排版 ---------- */
+  .id-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .id-name { font-size: 1.5rem; font-weight: 600; letter-spacing: .08em; white-space: nowrap; }
+  .id-age {
+    flex: none; width: 54px; height: 54px; border-radius: 50%;
+    display: grid; place-items: center; align-content: center; line-height: 1.1;
+    background: rgba(255, 255, 255, .8); border: 1px solid var(--glass-line);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .28), 0 4px 14px rgba(60, 120, 150, .16);
+    color: var(--accent); font-variant-numeric: tabular-nums; text-align: center;
+  }
+  .id-age b { font-size: 1.125rem; font-weight: 600; }
+  .id-age small { display: block; font-size: .625rem; letter-spacing: .1em; color: var(--ink-soft); margin-top: 1px; }
+  .id-rows { margin: 0; }
+  .id-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding: 9px 0; border-bottom: 1px dashed rgba(47, 106, 128, .24);
+  }
+  .id-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .id-row dt { color: var(--ink-soft); font-size: .75rem; letter-spacing: .1em; white-space: nowrap; }
+  .id-row dd { margin: 0; font-size: .875rem; font-weight: 600; text-align: right; }
+  .id-row dd.num { color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+
+  /* ---------- 教育经历：时间线 ---------- */
+  .tl { margin: 0; }
+  .tl li {
+    position: relative; padding: 0 0 14px 16px;
+    border-left: 1px solid rgba(47, 106, 128, .28);
+  }
+  .tl li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .tl li::before {
+    content: ""; position: absolute; left: -3px; top: 6px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 255, 255, .75);
+  }
+  .tl-date {
+    display: block; color: var(--accent); font-size: .6875rem;
+    font-variant-numeric: tabular-nums; letter-spacing: .06em; line-height: 1.5;
+  }
+  .tl-school { display: block; font-size: .875rem; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; }
+  .tl-role { display: block; color: var(--ink-soft); font-size: .75rem; line-height: 1.6; }
+
+  /* ---------- 能力版图：编号条目 ---------- */
+  .cap-item { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px dashed rgba(47, 106, 128, .22); }
+  .cap-item:first-child { padding-top: 0; }
+  .cap-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .cap-no {
+    width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 255, 255, .8); border: 1px solid var(--glass-line);
+    color: var(--accent); font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .cap-title { font-size: .875rem; font-weight: 600; line-height: 1.5; }
+  .cap-text { color: var(--ink-soft); font-size: .8125rem; line-height: 1.7; margin-top: 4px; }
+
+  .game-list { display: flex; flex-wrap: wrap; gap: 7px; }
+  .game-list li {
+    background: rgba(255, 255, 255, .68);
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 999px; padding: 4px 11px;
+    font-size: .8125rem; line-height: 1.6; color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .game-count { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .site-footer { text-align: center; color: #3b6373; font-size: .75rem; padding: 0 16px 40px; }
+  .site-footer span { background: rgba(255,255,255,.42); border-radius: 999px; padding: 6px 14px; }
+
+  /* 平板与桌面断点 */
+  @media (min-width: 768px) {
+    .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .wrap { --max: 860px; }
+    .entries--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
+  /* ---------- 基础信息：点击才进入的三道门 ---------- */
+  .gates { display: grid; gap: 14px; }
+  @media (min-width: 768px) { .gates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .gate {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; align-items: flex-start;
+    min-height: 190px; padding: 24px 22px;
+    border-radius: 18px; border: 1px solid rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 8px 22px rgba(60, 120, 150, .10);
+    transition: transform .25s, background .25s, border-color .25s, box-shadow .25s;
+  }
+  .gate:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, .78);
+    border-color: rgba(47, 106, 128, .38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 16px 32px rgba(60, 120, 150, .18);
+  }
+  .gate:active { transform: translateY(-1px) scale(.985); }
+  .gate::after {
+    content: ""; position: absolute; left: 22px; right: 22px; bottom: 0; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .32s cubic-bezier(.22,.8,.3,1);
+  }
+  .gate:hover::after, .gate:focus-visible::after { transform: scaleX(1); }
+  .gate-no {
+    position: absolute; right: 18px; top: 12px;
+    font-size: 2.75rem; font-weight: 600; line-height: 1;
+    color: rgba(47, 106, 128, .13); font-variant-numeric: tabular-nums;
+    transition: color .25s, transform .25s;
+  }
+  .gate:hover .gate-no { color: rgba(47, 106, 128, .30); transform: translateY(-2px); }
+  .gate-meta { display: block; padding-right: 40px; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); line-height: 1.6; }
+  .gate-title { font-size: 1.25rem; font-weight: 600; letter-spacing: .04em; margin: 14px 0 6px; }
+  .gate-hint { color: var(--ink-soft); font-size: .8125rem; line-height: 1.7; }
+  .gate-arrow {
+    margin-top: auto; padding-top: 20px;
+    color: var(--accent); font-size: 1.125rem; font-weight: 600;
+    transition: transform .25s;
+  }
+  .gate:hover .gate-arrow { transform: translateX(6px); }
+
+  /* 点击涟漪 */
+  .ripple {
+    position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+    border-radius: 50%; pointer-events: none;
+    background: rgba(47, 106, 128, .22);
+    animation: rippleOut .6s ease-out forwards;
+  }
+  @keyframes rippleOut { to { transform: scale(28); opacity: 0; } }
+
+  /* 视图进入转场 */
+  @keyframes viewIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .view.view-enter { animation: viewIn .4s cubic-bezier(.22,.8,.3,1) both; }
+
+  /* ---------- 首页：三个分页面的入口 ---------- */
+  .gates--main .gate { min-height: 210px; padding: 26px 24px; }
+  .gates--main .gate-title { font-size: 1.375rem; }
+  .crumbs { color: var(--ink-soft); font-size: .75rem; letter-spacing: .08em; }
+
+  /* ---------- 首页卡片：可点入口 ---------- */
+  .entry-link-card { position: relative; }
+  .entry-link-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, .78);
+    border-color: rgba(47, 106, 128, .38);
+  }
+  .entry-link-card:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .card-cta {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+    color: var(--accent); font-size: .8125rem; font-weight: 600;
+  }
+  .card-cta::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .card-cta span { transition: transform .2s; }
+  .entry-link-card:hover .card-cta span { transform: translateX(3px); }
+
+  /* ---------- 分页面：返回入口与舒展排版 ---------- */
+  .site-title-link { color: inherit; }
+  .page-head {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 10px; margin-bottom: 16px;
+  }
+  .back { color: var(--accent); font-size: .8125rem; font-weight: 600; }
+  .back:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .page-body { max-width: 640px; margin-top: 28px; }
+  .page-body .id-name { font-size: 2rem; }
+  .page-body .id-age { width: 64px; height: 64px; }
+  .page-body .id-age b { font-size: 1.375rem; }
+  .page-body .id-row { padding: 12px 0; }
+  .page-body .id-row dt { font-size: .8125rem; }
+  .page-body .id-row dd { font-size: 1rem; }
+  .page-body .tl li { padding-bottom: 20px; padding-left: 20px; }
+  .page-body .tl-date { font-size: .75rem; }
+  .page-body .tl-school { font-size: 1rem; }
+  .page-body .tl-role { font-size: .8125rem; }
+  .page-body .cap-item { padding: 18px 0; }
+  .page-body .cap-title { font-size: 1rem; }
+  .page-body .cap-text { font-size: .875rem; }
+</style>
+<script>
+/* 最底层兜底：只用 ES3 级 DOM API，不依赖 addEventListener/closest/forEach/hashchange，
+   也不依赖后面那段大脚本是否执行成功。inline onclick 在任何内核里都会触发。 */
+function YBgo(a) {
+  var h = a.getAttribute('href');
+  var M = {
+    '#/about':'view-about', '#/games':'view-games', '#/creations':'view-creations',
+    '#/profile':'view-profile', '#/education':'view-education', '#/abilities':'view-abilities',
+    '#/home':'view-home', '#/':'view-home'
+  };
+  var id = M[h];
+  if (!id) return true;                       // 普通锚点（如 #contact）照旧
+  var all = document.getElementsByTagName('div'), i, v;
+  for (i = 0; i < all.length; i++) {
+    v = all[i];
+    if (v.className && (' ' + v.className + ' ').indexOf(' view ') > -1) {
+      v.hidden = (v.id !== id);
+    }
+  }
+  try { window.scrollTo(0, 0); } catch (e) {}
+  return true;                                // 不阻止默认：hash 与后退键照常
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <h1 class="site-title"><a class="site-title-link" href="#/home" onclick="YBgo(this);">杨钊懿</a></h1>
+  <nav class="nav-tiles" aria-label="主导航">
+    <a class="nav-tile" href="#/about" data-nav="about" onclick="YBgo(this);"><span class="nav-ico">01</span><span class="nav-label">基础信息</span></a>
+    <a class="nav-tile" href="#/games" data-nav="games" onclick="YBgo(this);"><span class="nav-ico">02</span><span class="nav-label">游戏经历</span></a>
+    <a class="nav-tile" href="#/creations" data-nav="creations" onclick="YBgo(this);"><span class="nav-ico">03</span><span class="nav-label">日常创作</span></a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="view" id="view-home">
+
+  <section id="about" class="wrap" aria-labelledby="about-title">
+    <div class="glass profile">
+      <div class="avatar" role="img" aria-label="杨钊懿的照片"></div>
+      <p class="handle">Personal Site</p>
+      <h1 id="about-title">你好，我是 <span class="name">杨钊懿</span></h1>
+      <a class="btn btn-primary" href="#contact">联系我</a>
+    </div>
+  </section>
+
+  
+  <!-- ============ 三道入口 ============ -->
+  <section class="wrap" aria-labelledby="entrances-title">
+    <div class="glass">
+      <p class="eyebrow">Explore</p>
+      <h2 id="entrances-title">从这里进入</h2>
+      <p class="lede">三个部分各自独立成页，点开才看得见。</p>
+      <div class="gates gates--main">
+        <a class="gate" href="#/about" aria-label="进入基础信息" onclick="YBgo(this);">
+          <span class="gate-no" aria-hidden="true">01</span>
+          <span class="gate-meta">About · 3 个入口</span>
+          <h3 class="gate-title">基础信息</h3>
+          <span class="gate-hint">点开看个人信息、教育经历与能力版图</span>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="gate" href="#/games" aria-label="进入游戏经历" onclick="YBgo(this);">
+          <span class="gate-no" aria-hidden="true">02</span>
+          <span class="gate-meta">Games · 36 款游戏</span>
+          <h3 class="gate-title">游戏经历</h3>
+          <span class="gate-hint">点开看三个平台的通关与长时体验</span>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="gate" href="#/creations" aria-label="进入日常创作" onclick="YBgo(this);">
+          <span class="gate-no" aria-hidden="true">03</span>
+          <span class="gate-meta">Creations · 3 类</span>
+          <h3 class="gate-title">日常创作</h3>
+          <span class="gate-hint">点开看随笔、摄影与游戏相关创作</span>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap" aria-labelledby="contact-title">
+    <div class="glass profile">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">联系方式</h2>
+      <div class="contact-grid">
+        <a class="contact-item" href="tel:13397120107">
+          <span class="contact-k">电话</span>
+          <span class="contact-v">13397120107</span>
+        </a>
+        <a class="contact-item" href="mailto:1742649448@qq.com">
+          <span class="contact-k">邮箱</span>
+          <span class="contact-v">1742649448@qq.com</span>
+        </a>
+        <button class="contact-item" type="button" data-copy="4742623960" aria-label="复制小红书账号 4742623960">
+          <span class="contact-k">小红书 · 一页清舟</span>
+          <span class="contact-v">4742623960 <span class="contact-copy">复制</span></span>
+        </button>
+        <button class="contact-item" type="button" data-copy="2113756644" aria-label="复制B站账号 2113756644">
+          <span class="contact-k">B站 · 一页清舟ooo</span>
+          <span class="contact-v">2113756644 <span class="contact-copy">复制</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="view view-detail" id="view-about" hidden>
+    <section class="wrap" aria-labelledby="page-title-about">
+      <div class="glass">
+        <div class="page-head">
+          <a class="back" href="#/home" onclick="YBgo(this);">← 返回首页</a>
+          <span class="crumbs">首页 / 基础信息</span>
+        </div>
+        <p class="eyebrow">About / Sections</p>
+        <h2 id="page-title-about">基础信息</h2>
+        <div class="page-body">
+          <p class="lede">下面三个入口，点开才看得见。</p>
+          <div class="gates">
+        <a class="gate" href="#/profile" aria-label="进入个人信息" onclick="YBgo(this);">
+          <span class="gate-no" aria-hidden="true">01</span>
+          <span class="gate-meta">Profile · 6 项基础档案</span>
+          <h3 class="gate-title">个人信息</h3>
+          <span class="gate-hint">点击展开完整档案</span>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="gate" href="#/education" aria-label="进入教育经历" onclick="YBgo(this);">
+          <span class="gate-no" aria-hidden="true">02</span>
+          <span class="gate-meta">Timeline · 4 段求学时间线</span>
+          <h3 class="gate-title">教育经历</h3>
+          <span class="gate-hint">点击展开求学时间线</span>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="gate" href="#/abilities" aria-label="进入能力版图" onclick="YBgo(this);">
+          <span class="gate-no" aria-hidden="true">03</span>
+          <span class="gate-meta">Strengths · 3 类能力方向</span>
+          <h3 class="gate-title">能力版图</h3>
+          <span class="gate-hint">点击展开能力方向</span>
+          <span class="gate-arrow" aria-hidden="true">→</span>
+        </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="view view-detail" id="view-games" hidden>
+    <section class="wrap" aria-labelledby="page-title-games">
+      <div class="glass">
+        <div class="page-head">
+          <a class="back" href="#/home" onclick="YBgo(this);">← 返回首页</a>
+          <span class="crumbs">首页 / 游戏经历</span>
+        </div>
+        <p class="eyebrow">Games / 36 Titles</p>
+        <h2 id="page-title-games">游戏经历</h2>
+        <div class="page-body">
+      <p class="lede">共 <span class="game-count">36 款</span>，按游玩平台分组。</p>
+      <div class="entries entries--three">
+        <article class="entry">
+          <div class="entry-meta"><span class="game-count">13 款</span></div>
+          <h3>移动端</h3>
+          <ul class="game-list" aria-label="移动端游戏清单">
+            <li>第五人格</li>
+            <li>原神</li>
+            <li>崩坏：星穹铁道</li>
+            <li>绝区零</li>
+            <li>明日方舟：终末地</li>
+            <li>星布谷地</li>
+            <li>白银之城</li>
+          
+            <li>纪念碑谷</li>
+            <li>纸嫁衣系列</li>
+            <li>无限暖暖</li>
+            <li>重返未来：1999</li>
+            <li>光·遇</li>
+            <li>洛克王国：世界</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <div class="entry-meta"><span class="game-count">14 款</span></div>
+          <h3>PC 端</h3>
+          <ul class="game-list" aria-label="PC 端游戏清单">
+            <li>荒野大镖客2</li>
+            <li>巫师3</li>
+            <li>极乐迪斯科</li>
+            <li>耻辱2</li>
+            <li>神界原罪2</li>
+            <li>沉没意志</li>
+            <li>奥伯拉丁的回归</li>
+            <li>艾迪芬奇的秘密</li>
+            <li>奇异人生</li>
+          
+            <li>巴别塔圣歌</li>
+            <li>时空迷踪</li>
+            <li>茶杯头</li>
+            <li>人狼村之谜</li>
+            <li>暗黑侦探</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <div class="entry-meta"><span class="game-count">9 款</span></div>
+          <h3>Switch</h3>
+          <ul class="game-list" aria-label="Switch 游戏清单">
+            <li>塞尔达传说：旷野之息</li>
+            <li>塞尔达传说：王国之泪</li>
+            <li>星之卡比：探索发现</li>
+            <li>超级马力欧：奥德赛</li>
+            <li>路易吉洋馆2</li>
+            <li>双人成行</li>
+          
+            <li>刺客信条：黑旗</li>
+            <li>马里奥派对：超级巨星</li>
+            <li>马里奥疯狂兔子：王国之战</li>
+          </ul>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="view view-detail" id="view-creations" hidden>
+    <section class="wrap" aria-labelledby="page-title-creations">
+      <div class="glass">
+        <div class="page-head">
+          <a class="back" href="#/home" onclick="YBgo(this);">← 返回首页</a>
+          <span class="crumbs">首页 / 日常创作</span>
+        </div>
+        <p class="eyebrow">Creations / Notes</p>
+        <h2 id="page-title-creations">日常创作</h2>
+                <div class="page-body">
+      <p class="lede">7 篇随笔，庐山、泉州、平潭、福州与北京五组摄影。点开分类或篇目才看得见内容。</p>
+      <div class="creations-grid">
+        <div class="essay-block">
+          <h3>随笔</h3>
+          <span class="essay-count">7 篇 · 按原稿顺序</span>
+          <div class="essay-list">
+          <button class="essay-item" type="button" data-essay="e1" data-title="自白·十八" aria-label="阅读随笔《自白·十八》">
+            <span class="essay-no">01</span>
+            <span class="essay-main"><span class="essay-title">自白·十八</span><span class="essay-sub">随笔 · 文字长图</span></span>
+            <span class="essay-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="essay-item" type="button" data-essay="e2" data-title="不要在江岸亲嘴" aria-label="阅读随笔《不要在江岸亲嘴》">
+            <span class="essay-no">02</span>
+            <span class="essay-main"><span class="essay-title">不要在江岸亲嘴</span><span class="essay-sub">随笔 · 文字长图</span></span>
+            <span class="essay-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="essay-item" type="button" data-essay="e3" data-title="S1E2 爱 昨天 和 一光日" aria-label="阅读随笔《S1E2 爱 昨天 和 一光日》">
+            <span class="essay-no">03</span>
+            <span class="essay-main"><span class="essay-title">S1E2 爱 昨天 和 一光日</span><span class="essay-sub">随笔 · 文字长图</span></span>
+            <span class="essay-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="essay-item" type="button" data-essay="e4" data-title="S1E0 覆水之后九万秒" aria-label="阅读随笔《S1E0 覆水之后九万秒》">
+            <span class="essay-no">04</span>
+            <span class="essay-main"><span class="essay-title">S1E0 覆水之后九万秒</span><span class="essay-sub">随笔 · 文字单页</span></span>
+            <span class="essay-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="essay-item" type="button" data-essay="e5" data-title="S1E1 原色" aria-label="阅读随笔《S1E1 原色》">
+            <span class="essay-no">05</span>
+            <span class="essay-main"><span class="essay-title">S1E1 原色</span><span class="essay-sub">随笔 · 文字单页</span></span>
+            <span class="essay-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="essay-item" type="button" data-essay="e6" data-title="潮水温柔" aria-label="阅读随笔《潮水温柔》">
+            <span class="essay-no">06</span>
+            <span class="essay-main"><span class="essay-title">潮水温柔</span><span class="essay-sub">随笔 · 文字单页 · 2026.3.13</span></span>
+            <span class="essay-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="essay-item" type="button" data-essay="e7" data-title="仲夏伊犁" aria-label="阅读随笔《仲夏伊犁》">
+            <span class="essay-no">07</span>
+            <span class="essay-main"><span class="essay-title">仲夏伊犁</span><span class="essay-sub">随笔 · 文字单页</span></span>
+            <span class="essay-arrow" aria-hidden="true">→</span>
+          </button>
+          </div>
+        </div>
+        <div class="photo-block">
+          <h3>摄影</h3>
+          <span class="essay-count">5 组 · 44 张 · 按拍摄地分类</span>
+          <div class="photo-cats">
+          <button class="photo-cat" type="button" data-cat="lushan" aria-expanded="false" aria-controls="panel-lushan" aria-label="展开摄影分类庐山，5 张">
+            <img data-cover="p1" alt="" loading="lazy" decoding="async">
+            <span class="photo-cat-label"><span class="photo-cat-name">庐山</span><span class="photo-cat-count">5 张照片</span></span>
+            <span class="photo-cat-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="photo-cat" type="button" data-cat="quanzhou" aria-expanded="false" aria-controls="panel-quanzhou" aria-label="展开摄影分类泉州，12 张">
+            <img data-cover="p6" alt="" loading="lazy" decoding="async">
+            <span class="photo-cat-label"><span class="photo-cat-name">泉州</span><span class="photo-cat-count">12 张照片</span></span>
+            <span class="photo-cat-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="photo-cat" type="button" data-cat="pingtan" aria-expanded="false" aria-controls="panel-pingtan" aria-label="展开摄影分类平潭，8 张">
+            <img data-cover="p18" alt="" loading="lazy" decoding="async">
+            <span class="photo-cat-label"><span class="photo-cat-name">平潭</span><span class="photo-cat-count">8 张照片</span></span>
+            <span class="photo-cat-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="photo-cat" type="button" data-cat="fuzhou" aria-expanded="false" aria-controls="panel-fuzhou" aria-label="展开摄影分类福州，9 张">
+            <img data-cover="p26" alt="" loading="lazy" decoding="async">
+            <span class="photo-cat-label"><span class="photo-cat-name">福州</span><span class="photo-cat-count">9 张照片</span></span>
+            <span class="photo-cat-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="photo-cat" type="button" data-cat="beijing" aria-expanded="false" aria-controls="panel-beijing" aria-label="展开摄影分类北京，10 张">
+            <img data-cover="p35" alt="" loading="lazy" decoding="async">
+            <span class="photo-cat-label"><span class="photo-cat-name">北京</span><span class="photo-cat-count">10 张照片</span></span>
+            <span class="photo-cat-arrow" aria-hidden="true">→</span>
+          </button>
+          </div>
+        <div class="photo-panel" id="panel-lushan" hidden>
+          <div class="photo-panel-head"><span>庐山 · 5 张</span><button class="photo-collapse" type="button">收起 ↑</button></div>
+          <div class="photo-grid">
+            <button class="photo-thumb" type="button" data-photo="p1" data-cat="lushan" aria-label="查看庐山第 1 张照片">
+              <span class="photo-thumb-no">01</span>
+              <img data-thumb="p1" alt="庐山摄影 1" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p2" data-cat="lushan" aria-label="查看庐山第 2 张照片">
+              <span class="photo-thumb-no">02</span>
+              <img data-thumb="p2" alt="庐山摄影 2" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p3" data-cat="lushan" aria-label="查看庐山第 3 张照片">
+              <span class="photo-thumb-no">03</span>
+              <img data-thumb="p3" alt="庐山摄影 3" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p4" data-cat="lushan" aria-label="查看庐山第 4 张照片">
+              <span class="photo-thumb-no">04</span>
+              <img data-thumb="p4" alt="庐山摄影 4" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p5" data-cat="lushan" aria-label="查看庐山第 5 张照片">
+              <span class="photo-thumb-no">05</span>
+              <img data-thumb="p5" alt="庐山摄影 5" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <div class="photo-panel" id="panel-quanzhou" hidden>
+          <div class="photo-panel-head"><span>泉州 · 12 张</span><button class="photo-collapse" type="button">收起 ↑</button></div>
+          <div class="photo-grid">
+            <button class="photo-thumb" type="button" data-photo="p6" data-cat="quanzhou" aria-label="查看泉州第 1 张照片">
+              <span class="photo-thumb-no">01</span>
+              <img data-thumb="p6" alt="泉州摄影 1" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p7" data-cat="quanzhou" aria-label="查看泉州第 2 张照片">
+              <span class="photo-thumb-no">02</span>
+              <img data-thumb="p7" alt="泉州摄影 2" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p8" data-cat="quanzhou" aria-label="查看泉州第 3 张照片">
+              <span class="photo-thumb-no">03</span>
+              <img data-thumb="p8" alt="泉州摄影 3" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p9" data-cat="quanzhou" aria-label="查看泉州第 4 张照片">
+              <span class="photo-thumb-no">04</span>
+              <img data-thumb="p9" alt="泉州摄影 4" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p10" data-cat="quanzhou" aria-label="查看泉州第 5 张照片">
+              <span class="photo-thumb-no">05</span>
+              <img data-thumb="p10" alt="泉州摄影 5" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p11" data-cat="quanzhou" aria-label="查看泉州第 6 张照片">
+              <span class="photo-thumb-no">06</span>
+              <img data-thumb="p11" alt="泉州摄影 6" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p12" data-cat="quanzhou" aria-label="查看泉州第 7 张照片">
+              <span class="photo-thumb-no">07</span>
+              <img data-thumb="p12" alt="泉州摄影 7" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p13" data-cat="quanzhou" aria-label="查看泉州第 8 张照片">
+              <span class="photo-thumb-no">08</span>
+              <img data-thumb="p13" alt="泉州摄影 8" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p14" data-cat="quanzhou" aria-label="查看泉州第 9 张照片">
+              <span class="photo-thumb-no">09</span>
+              <img data-thumb="p14" alt="泉州摄影 9" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p15" data-cat="quanzhou" aria-label="查看泉州第 10 张照片">
+              <span class="photo-thumb-no">10</span>
+              <img data-thumb="p15" alt="泉州摄影 10" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p16" data-cat="quanzhou" aria-label="查看泉州第 11 张照片">
+              <span class="photo-thumb-no">11</span>
+              <img data-thumb="p16" alt="泉州摄影 11" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p17" data-cat="quanzhou" aria-label="查看泉州第 12 张照片">
+              <span class="photo-thumb-no">12</span>
+              <img data-thumb="p17" alt="泉州摄影 12" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <div class="photo-panel" id="panel-pingtan" hidden>
+          <div class="photo-panel-head"><span>平潭 · 8 张</span><button class="photo-collapse" type="button">收起 ↑</button></div>
+          <div class="photo-grid">
+            <button class="photo-thumb" type="button" data-photo="p18" data-cat="pingtan" aria-label="查看平潭第 1 张照片">
+              <span class="photo-thumb-no">01</span>
+              <img data-thumb="p18" alt="平潭摄影 1" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p19" data-cat="pingtan" aria-label="查看平潭第 2 张照片">
+              <span class="photo-thumb-no">02</span>
+              <img data-thumb="p19" alt="平潭摄影 2" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p20" data-cat="pingtan" aria-label="查看平潭第 3 张照片">
+              <span class="photo-thumb-no">03</span>
+              <img data-thumb="p20" alt="平潭摄影 3" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p21" data-cat="pingtan" aria-label="查看平潭第 4 张照片">
+              <span class="photo-thumb-no">04</span>
+              <img data-thumb="p21" alt="平潭摄影 4" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p22" data-cat="pingtan" aria-label="查看平潭第 5 张照片">
+              <span class="photo-thumb-no">05</span>
+              <img data-thumb="p22" alt="平潭摄影 5" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p23" data-cat="pingtan" aria-label="查看平潭第 6 张照片">
+              <span class="photo-thumb-no">06</span>
+              <img data-thumb="p23" alt="平潭摄影 6" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p24" data-cat="pingtan" aria-label="查看平潭第 7 张照片">
+              <span class="photo-thumb-no">07</span>
+              <img data-thumb="p24" alt="平潭摄影 7" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p25" data-cat="pingtan" aria-label="查看平潭第 8 张照片">
+              <span class="photo-thumb-no">08</span>
+              <img data-thumb="p25" alt="平潭摄影 8" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <div class="photo-panel" id="panel-fuzhou" hidden>
+          <div class="photo-panel-head"><span>福州 · 9 张</span><button class="photo-collapse" type="button">收起 ↑</button></div>
+          <div class="photo-grid">
+            <button class="photo-thumb" type="button" data-photo="p26" data-cat="fuzhou" aria-label="查看福州第 1 张照片">
+              <span class="photo-thumb-no">01</span>
+              <img data-thumb="p26" alt="福州摄影 1" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p27" data-cat="fuzhou" aria-label="查看福州第 2 张照片">
+              <span class="photo-thumb-no">02</span>
+              <img data-thumb="p27" alt="福州摄影 2" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p28" data-cat="fuzhou" aria-label="查看福州第 3 张照片">
+              <span class="photo-thumb-no">03</span>
+              <img data-thumb="p28" alt="福州摄影 3" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p29" data-cat="fuzhou" aria-label="查看福州第 4 张照片">
+              <span class="photo-thumb-no">04</span>
+              <img data-thumb="p29" alt="福州摄影 4" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p30" data-cat="fuzhou" aria-label="查看福州第 5 张照片">
+              <span class="photo-thumb-no">05</span>
+              <img data-thumb="p30" alt="福州摄影 5" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p31" data-cat="fuzhou" aria-label="查看福州第 6 张照片">
+              <span class="photo-thumb-no">06</span>
+              <img data-thumb="p31" alt="福州摄影 6" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p32" data-cat="fuzhou" aria-label="查看福州第 7 张照片">
+              <span class="photo-thumb-no">07</span>
+              <img data-thumb="p32" alt="福州摄影 7" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p33" data-cat="fuzhou" aria-label="查看福州第 8 张照片">
+              <span class="photo-thumb-no">08</span>
+              <img data-thumb="p33" alt="福州摄影 8" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p34" data-cat="fuzhou" aria-label="查看福州第 9 张照片">
+              <span class="photo-thumb-no">09</span>
+              <img data-thumb="p34" alt="福州摄影 9" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <div class="photo-panel" id="panel-beijing" hidden>
+          <div class="photo-panel-head"><span>北京 · 10 张</span><button class="photo-collapse" type="button">收起 ↑</button></div>
+          <div class="photo-grid">
+            <button class="photo-thumb" type="button" data-photo="p35" data-cat="beijing" aria-label="查看北京第 1 张照片">
+              <span class="photo-thumb-no">01</span>
+              <img data-thumb="p35" alt="北京摄影 1" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p36" data-cat="beijing" aria-label="查看北京第 2 张照片">
+              <span class="photo-thumb-no">02</span>
+              <img data-thumb="p36" alt="北京摄影 2" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p37" data-cat="beijing" aria-label="查看北京第 3 张照片">
+              <span class="photo-thumb-no">03</span>
+              <img data-thumb="p37" alt="北京摄影 3" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p38" data-cat="beijing" aria-label="查看北京第 4 张照片">
+              <span class="photo-thumb-no">04</span>
+              <img data-thumb="p38" alt="北京摄影 4" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p39" data-cat="beijing" aria-label="查看北京第 5 张照片">
+              <span class="photo-thumb-no">05</span>
+              <img data-thumb="p39" alt="北京摄影 5" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p40" data-cat="beijing" aria-label="查看北京第 6 张照片">
+              <span class="photo-thumb-no">06</span>
+              <img data-thumb="p40" alt="北京摄影 6" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p41" data-cat="beijing" aria-label="查看北京第 7 张照片">
+              <span class="photo-thumb-no">07</span>
+              <img data-thumb="p41" alt="北京摄影 7" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p42" data-cat="beijing" aria-label="查看北京第 8 张照片">
+              <span class="photo-thumb-no">08</span>
+              <img data-thumb="p42" alt="北京摄影 8" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p43" data-cat="beijing" aria-label="查看北京第 9 张照片">
+              <span class="photo-thumb-no">09</span>
+              <img data-thumb="p43" alt="北京摄影 9" loading="lazy" decoding="async">
+            </button>
+            <button class="photo-thumb" type="button" data-photo="p44" data-cat="beijing" aria-label="查看北京第 10 张照片">
+              <span class="photo-thumb-no">10</span>
+              <img data-thumb="p44" alt="北京摄影 10" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        </div>
+        <article class="entry">
+          <div class="entry-meta"><span>创作状态</span></div>
+          <h3>游戏</h3>
+          <p>正在学习创作中，敬请期待！</p>
+        </article>
+      </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="view view-detail" id="view-profile" hidden>
+    <section class="wrap" aria-labelledby="page-title-profile">
+      <div class="glass">
+        <div class="page-head">
+          <a class="back" href="#/about" onclick="YBgo(this);">← 返回基础信息</a>
+          <span class="crumbs">首页 / 基础信息 / 个人信息</span>
+        </div>
+        <p class="eyebrow">About / Profile</p>
+        <h2 id="page-title-profile">个人信息</h2>
+        <div class="page-body">
+          <div class="id-portrait" role="img" aria-label="杨钊懿的照片"></div>
+<div class="id-head">
+            <span class="id-name"><span class="name">杨钊懿</span></span>
+            <span class="id-age" aria-label="年龄 18 岁"><b>18</b><small>岁</small></span>
+          </div>
+          <dl class="id-rows">
+            <div class="id-row"><dt>性别</dt><dd>男</dd></div>
+            <div class="id-row"><dt>政治面貌</dt><dd>共青团员</dd></div>
+            <div class="id-row"><dt>民族</dt><dd>汉</dd></div>
+            <div class="id-row"><dt>籍贯</dt><dd>湖北武汉</dd></div>
+            <div class="id-row"><dt>出生年月</dt><dd class="num">2008.07</dd></div>
+          </dl>
+      
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="view view-detail" id="view-education" hidden>
+    <section class="wrap" aria-labelledby="page-title-education">
+      <div class="glass">
+        <div class="page-head">
+          <a class="back" href="#/about" onclick="YBgo(this);">← 返回基础信息</a>
+          <span class="crumbs">首页 / 基础信息 / 教育经历</span>
+        </div>
+        <p class="eyebrow">About / Timeline</p>
+        <h2 id="page-title-education">教育经历</h2>
+        <div class="page-body">
+<ul class="tl">
+            <li>
+              <span class="tl-date">2014.09—2020.06</span>
+              <span class="tl-school">武汉市育才怡康小学</span>
+              <span class="tl-role">担任班长</span>
+            </li>
+            <li>
+              <span class="tl-date">2020.09—2023.06</span>
+              <span class="tl-school">武汉市七一华源中学</span>
+              <span class="tl-role">担任班长</span>
+            </li>
+            <li>
+              <span class="tl-date">2023.09—2026.06</span>
+              <span class="tl-school">武汉市第二中学</span>
+              <span class="tl-role">担任班长、课代表</span>
+            </li>
+            <li>
+              <span class="tl-date">2026.09—至今</span>
+              <span class="tl-school">中国地质大学（武汉）</span>
+              <span class="tl-role">担任院学生会文体活动部负责人、班级文体委员</span>
+            </li>
+          </ul>
+      
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="view view-detail" id="view-abilities" hidden>
+    <section class="wrap" aria-labelledby="page-title-abilities">
+      <div class="glass">
+        <div class="page-head">
+          <a class="back" href="#/about" onclick="YBgo(this);">← 返回基础信息</a>
+          <span class="crumbs">首页 / 基础信息 / 能力版图</span>
+        </div>
+        <p class="eyebrow">About / Strengths</p>
+        <h2 id="page-title-abilities">能力版图</h2>
+        <div class="page-body">
+<div class="cap-item">
+            <span class="cap-no">1</span>
+            <div>
+              <div class="cap-title">软件学习</div>
+              <p class="cap-text">熟悉 WPS 中文档、表格与幻灯片的各项功能；正在同学校专业课学习 C\C++ 编程语言；正在用 AI 辅助学习 Unity 引擎，重点侧重白盒搭建与基础交互功能。</p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <span class="cap-no">2</span>
+            <div>
+              <div class="cap-title">内容创作</div>
+              <p class="cap-text">持续进行文字创作，写随笔、游记和月记；在小红书账号分享日常与文字，浏览量破千。</p>
+            </div>
+          </div>
+          <div class="cap-item">
+            <span class="cap-no">3</span>
+            <div>
+              <div class="cap-title">活动开展</div>
+              <p class="cap-text">具有丰富活动统筹经验（辩论赛、长跑活动、运动会、元旦汇演节目），熟悉撰写策划案、号召报名、筛选考察、各方沟通与活动复盘一整套流程，积极推进活动落地。</p>
+            </div>
+          </div>
+      
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<div class="essay-reader" id="essay-reader" hidden role="dialog" aria-modal="true" aria-label="随笔阅读">
+  <div class="reader-bar">
+    <span id="reader-title">随笔</span>
+    <button class="reader-close" type="button">关闭 ×</button>
+  </div>
+  <div class="reader-scroll"><img id="reader-img" alt=""></div>
+</div>
+
+<div class="photo-viewer" id="photo-viewer" hidden role="dialog" aria-modal="true" aria-label="摄影照片查看">
+  <div class="viewer-bar">
+    <span><span class="viewer-title" id="viewer-title">摄影</span><span class="viewer-count" id="viewer-count"></span></span>
+    <button class="reader-close" type="button" data-viewer-close>关闭 ×</button>
+  </div>
+  <div class="viewer-stage">
+    <button class="viewer-nav" type="button" data-viewer-prev aria-label="上一张">‹</button>
+    <img id="viewer-img" alt="">
+    <button class="viewer-nav" type="button" data-viewer-next aria-label="下一张">›</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <span>© <span id="year">2026</span> 杨钊懿 · 纯静态 · 无外部请求</span>
+</footer>
+
+<script>
+// 单文件动态分页面：hash 路由 + 浏览器前进后退 + 可收藏链接
+(function () {
+  // ---- 兼容层：老 WebView / 微信内核缺这些 API 时，点击会整体失效 ----
+  if (window.Element && !Element.prototype.closest) {
+    Element.prototype.closest = function (sel) {
+      var el = this;
+      var matcher = el.matches || el.matchesSelector || el.msMatchesSelector ||
+                    el.mozMatchesSelector || el.webkitMatchesSelector || el.oMatchesSelector;
+      var hit = function (node) {
+        if (matcher) { try { return matcher.call(node, sel); } catch (e) { return false; } }
+        try {
+          var ns = (node.parentNode || node.ownerDocument).querySelectorAll(sel), i = ns.length;
+          while (--i >= 0 && ns.item(i) !== node) {}
+          return i > -1;
+        } catch (e) { return false; }
+      };
+      while (el && el.nodeType === 1) {
+        if (hit(el)) return el;
+        el = el.parentElement || el.parentNode;
+      }
+      return null;
+    };
+  }
+  if (!window.requestAnimationFrame) {
+    window.requestAnimationFrame = function (fn) { return setTimeout(function () { fn(Date.now()); }, 16); };
+  }
+  // 手写向上遍历：连 closest 都不依赖，且能处理文本节点作为 target
+  function up(node, sel) {
+    while (node && node.nodeType !== 1) node = node.parentNode;
+    while (node && node.nodeType === 1) {
+      if (node.matches ? node.matches(sel) : (node.querySelectorAll &&
+          (function () { var ns = (node.parentNode || node.ownerDocument).querySelectorAll(sel), i = ns.length;
+                         while (--i >= 0 && ns.item(i) !== node) {} return i > -1; })())) return node;
+      node = node.parentElement || node.parentNode;
+    }
+    return null;
+  }
+
+  var META = {
+    '#/about':      { view: 'view-about',      title: '基础信息 · 杨钊懿', nav: 'about',      desc: '杨钊懿的基础信息：个人信息、教育经历与能力版图三个入口。' },
+    '#/games':      { view: 'view-games',      title: '游戏经历 · 杨钊懿', nav: 'games',      desc: '杨钊懿的游戏经历：36 款游戏，按平台分组。' },
+    '#/creations':  { view: 'view-creations',  title: '日常创作 · 杨钊懿', nav: 'creations',  desc: '杨钊懿的日常创作：7 篇随笔全文，庐山、泉州、平潭、福州与北京五组摄影作品，以及游戏栏目。' },
+    '#/profile':    { view: 'view-profile',    title: '个人信息 · 杨钊懿', nav: 'about',      desc: '杨钊懿的个人信息：姓名、性别、政治面貌、民族、籍贯、出生年月与年龄。' },
+    '#/education':  { view: 'view-education',  title: '教育经历 · 杨钊懿', nav: 'about',      desc: '杨钊懿的教育经历：小学至大学的时间线与担任职务。' },
+    '#/abilities':  { view: 'view-abilities',  title: '能力版图 · 杨钊懿', nav: 'about',      desc: '杨钊懿的能力版图：软件学习、内容创作与活动开展。' }
+  };
+  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  var views = $$('.view');
+  var tiles = $$('.nav-tile');
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var defaultTitle = '杨钊懿 · 个人信息页';
+  var defaultDesc = metaDesc.getAttribute('content');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function jumpTop() {
+    var html = document.documentElement, prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () { window.scrollTo(0, 0); html.style.scrollBehavior = prev; });
+  }
+
+  function apply() {
+    closeReader();
+    closeViewer();
+    var h = location.hash || '';
+    var route = META[h];
+    var active = route ? route.view : 'view-home';
+
+    views.forEach(function (v) { v.hidden = v.id !== active; });
+    if (active === 'view-creations') { setTimeout(function () { try { hydratePhotos(); } catch (e) {} }, 0); }
+
+    // 每次进入视图都重放淡入上浮，形成「点击 → 展开」的连贯反馈
+    var shown = document.getElementById(active);
+    shown.classList.remove('view-enter');
+    void shown.offsetWidth;
+    shown.classList.add('view-enter');
+
+    tiles.forEach(function (t) {
+      var on = !!route && t.getAttribute('data-nav') === route.nav;
+      t.classList.toggle('is-active', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+
+    document.title = route ? route.title : defaultTitle;
+    metaDesc.setAttribute('content', route ? route.desc : defaultDesc);
+
+    if (route || h === '#/home' || h === '#/') { jumpTop(); return; }
+
+    // 首页内部锚点（如联系方式）
+    if (h.charAt(0) === '#' && h.length > 1 && !document.getElementById('view-home').hidden) {
+      var el = null;
+      try { el = document.querySelector(h); } catch (e) { el = null; }
+      if (el) requestAnimationFrame(function () { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); });
+    }
+  }
+
+  // 点击入口时给一层涟漪反馈；不拦截链接，hash 行为与后退键完全保留
+  document.addEventListener('click', function (e) {
+    var g = e.target && e.target.closest ? e.target.closest('.gate, .nav-tile') : null;
+    if (!g || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var r = document.createElement('span');
+    r.className = 'ripple';
+    var box = g.getBoundingClientRect();
+    r.style.left = ((e.clientX || box.left + box.width / 2) - box.left) + 'px';
+    r.style.top  = ((e.clientY || box.top + box.height / 2) - box.top) + 'px';
+    g.appendChild(r);
+    setTimeout(function () { if (r.parentNode) r.remove(); }, 620);
+  });
+
+  // 小红书 / B站账号：点击即复制，不编造主页链接
+  document.addEventListener('click', function (e) {
+    var c = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (!c) return;
+    var txt = c.getAttribute('data-copy');
+    function done() {
+      var tag = c.querySelector('.contact-copy');
+      if (tag) tag.textContent = '已复制';
+      c.classList.add('is-copied');
+      setTimeout(function () { if (tag) tag.textContent = '复制'; c.classList.remove('is-copied'); }, 1600);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { /* 浏览器禁用时静默 */ }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  // 图片已拆成独立文件，这里只存相对路径；浏览器按需请求、可复用 HTTP 缓存
+  var ESSAY_IMG = {
+    'e1': 'assets/essays/e1.jpg',
+    'e2': 'assets/essays/e2.jpg',
+    'e3': 'assets/essays/e3.jpg',
+    'e4': 'assets/essays/e4.jpg',
+    'e5': 'assets/essays/e5.jpg',
+    'e6': 'assets/essays/e6.jpg',
+    'e7': 'assets/essays/e7.jpg'
+  };
+  var PHOTO_THUMB = {
+    'p1': 'assets/photos/p1_thumb.jpg',
+    'p2': 'assets/photos/p2_thumb.jpg',
+    'p3': 'assets/photos/p3_thumb.jpg',
+    'p4': 'assets/photos/p4_thumb.jpg',
+    'p5': 'assets/photos/p5_thumb.jpg',
+    'p6': 'assets/photos/p6_thumb.jpg',
+    'p7': 'assets/photos/p7_thumb.jpg',
+    'p8': 'assets/photos/p8_thumb.jpg',
+    'p9': 'assets/photos/p9_thumb.jpg',
+    'p10': 'assets/photos/p10_thumb.jpg',
+    'p11': 'assets/photos/p11_thumb.jpg',
+    'p12': 'assets/photos/p12_thumb.jpg',
+    'p13': 'assets/photos/p13_thumb.jpg',
+    'p14': 'assets/photos/p14_thumb.jpg',
+    'p15': 'assets/photos/p15_thumb.jpg',
+    'p16': 'assets/photos/p16_thumb.jpg',
+    'p17': 'assets/photos/p17_thumb.jpg',
+    'p18': 'assets/photos/p18_thumb.jpg',
+    'p19': 'assets/photos/p19_thumb.jpg',
+    'p20': 'assets/photos/p20_thumb.jpg',
+    'p21': 'assets/photos/p21_thumb.jpg',
+    'p22': 'assets/photos/p22_thumb.jpg',
+    'p23': 'assets/photos/p23_thumb.jpg',
+    'p24': 'assets/photos/p24_thumb.jpg',
+    'p25': 'assets/photos/p25_thumb.jpg',
+    'p26': 'assets/photos/p26_thumb.jpg',
+    'p27': 'assets/photos/p27_thumb.jpg',
+    'p28': 'assets/photos/p28_thumb.jpg',
+    'p29': 'assets/photos/p29_thumb.jpg',
+    'p30': 'assets/photos/p30_thumb.jpg',
+    'p31': 'assets/photos/p31_thumb.jpg',
+    'p32': 'assets/photos/p32_thumb.jpg',
+    'p33': 'assets/photos/p33_thumb.jpg',
+    'p34': 'assets/photos/p34_thumb.jpg',
+    'p35': 'assets/photos/p35_thumb.jpg',
+    'p36': 'assets/photos/p36_thumb.jpg',
+    'p37': 'assets/photos/p37_thumb.jpg',
+    'p38': 'assets/photos/p38_thumb.jpg',
+    'p39': 'assets/photos/p39_thumb.jpg',
+    'p40': 'assets/photos/p40_thumb.jpg',
+    'p41': 'assets/photos/p41_thumb.jpg',
+    'p42': 'assets/photos/p42_thumb.jpg',
+    'p43': 'assets/photos/p43_thumb.jpg',
+    'p44': 'assets/photos/p44_thumb.jpg'
+  };
+  var PHOTO_FULL = {
+    'p1': 'assets/photos/p1_full.jpg',
+    'p2': 'assets/photos/p2_full.jpg',
+    'p3': 'assets/photos/p3_full.jpg',
+    'p4': 'assets/photos/p4_full.jpg',
+    'p5': 'assets/photos/p5_full.jpg',
+    'p6': 'assets/photos/p6_full.jpg',
+    'p7': 'assets/photos/p7_full.jpg',
+    'p8': 'assets/photos/p8_full.jpg',
+    'p9': 'assets/photos/p9_full.jpg',
+    'p10': 'assets/photos/p10_full.jpg',
+    'p11': 'assets/photos/p11_full.jpg',
+    'p12': 'assets/photos/p12_full.jpg',
+    'p13': 'assets/photos/p13_full.jpg',
+    'p14': 'assets/photos/p14_full.jpg',
+    'p15': 'assets/photos/p15_full.jpg',
+    'p16': 'assets/photos/p16_full.jpg',
+    'p17': 'assets/photos/p17_full.jpg',
+    'p18': 'assets/photos/p18_full.jpg',
+    'p19': 'assets/photos/p19_full.jpg',
+    'p20': 'assets/photos/p20_full.jpg',
+    'p21': 'assets/photos/p21_full.jpg',
+    'p22': 'assets/photos/p22_full.jpg',
+    'p23': 'assets/photos/p23_full.jpg',
+    'p24': 'assets/photos/p24_full.jpg',
+    'p25': 'assets/photos/p25_full.jpg',
+    'p26': 'assets/photos/p26_full.jpg',
+    'p27': 'assets/photos/p27_full.jpg',
+    'p28': 'assets/photos/p28_full.jpg',
+    'p29': 'assets/photos/p29_full.jpg',
+    'p30': 'assets/photos/p30_full.jpg',
+    'p31': 'assets/photos/p31_full.jpg',
+    'p32': 'assets/photos/p32_full.jpg',
+    'p33': 'assets/photos/p33_full.jpg',
+    'p34': 'assets/photos/p34_full.jpg',
+    'p35': 'assets/photos/p35_full.jpg',
+    'p36': 'assets/photos/p36_full.jpg',
+    'p37': 'assets/photos/p37_full.jpg',
+    'p38': 'assets/photos/p38_full.jpg',
+    'p39': 'assets/photos/p39_full.jpg',
+    'p40': 'assets/photos/p40_full.jpg',
+    'p41': 'assets/photos/p41_full.jpg',
+    'p42': 'assets/photos/p42_full.jpg',
+    'p43': 'assets/photos/p43_full.jpg',
+    'p44': 'assets/photos/p44_full.jpg'
+  };
+  function ensureAssets() {}   // 保留调用点，无需再解析数据
+
+  var PHOTO_CATS = {
+    'lushan': { name: '庐山', keys: ['p1', 'p2', 'p3', 'p4', 'p5'] },
+    'quanzhou': { name: '泉州', keys: ['p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17'] },
+    'pingtan': { name: '平潭', keys: ['p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25'] },
+    'fuzhou': { name: '福州', keys: ['p26', 'p27', 'p28', 'p29', 'p30', 'p31', 'p32', 'p33', 'p34'] },
+    'beijing': { name: '北京', keys: ['p35', 'p36', 'p37', 'p38', 'p39', 'p40', 'p41', 'p42', 'p43', 'p44'] }
+  };
+
+  // 摄影：分类点击展开 → 缩略图 → 大图相册（左右切换）
+  var viewer = document.getElementById('photo-viewer');
+  var viewerImg = document.getElementById('viewer-img');
+  var viewerTitle = document.getElementById('viewer-title');
+  var viewerCount = document.getElementById('viewer-count');
+  var viewerCat = null, viewerIdx = 0;
+
+  function closeViewer() {
+    if (!viewer || viewer.hidden) return;
+    viewer.hidden = true;
+    viewerImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  function showPhoto(cat, idx) {
+    ensureAssets();
+    var c = PHOTO_CATS[cat];
+    if (!c) return;
+    viewerCat = cat;
+    viewerIdx = Math.max(0, Math.min(c.keys.length - 1, idx));
+    var k = c.keys[viewerIdx];
+    viewerTitle.textContent = c.name;
+    viewerCount.textContent = (viewerIdx + 1) + ' / ' + c.keys.length;
+    viewerImg.alt = c.name + '摄影 第 ' + (viewerIdx + 1) + ' 张';
+    viewerImg.src = PHOTO_FULL[k];
+    viewer.querySelector('[data-viewer-prev]').disabled = viewerIdx === 0;
+    viewer.querySelector('[data-viewer-next]').disabled = viewerIdx === c.keys.length - 1;
+    viewer.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function stepPhoto(d) { if (viewerCat) showPhoto(viewerCat, viewerIdx + d); }
+
+  // 进入「日常创作」视图时才注水封面与缩略图，避免 9MB 数据拖慢首屏
+  var hydrated = false;
+  function hydratePhotos() {
+    if (hydrated) return;
+    ensureAssets();
+    if (!PHOTO_THUMB) {         // 数据未就绪则稍后重试
+      if (!window.__hydrateTries) window.__hydrateTries = 0;
+      if (window.__hydrateTries++ < 40) setTimeout(hydratePhotos, 50);
+      return;
+    }
+    hydrated = true;
+    try {
+      $$('[data-cover]').forEach(function (im) {
+        var k = im.getAttribute('data-cover');
+        if (PHOTO_THUMB[k]) im.src = PHOTO_THUMB[k];
+      });
+      $$('[data-thumb]').forEach(function (im) {
+        var k = im.getAttribute('data-thumb');
+        if (PHOTO_THUMB[k]) im.src = PHOTO_THUMB[k];
+      });
+    } catch (err) { /* 注水失败不影响导航 */ }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var catBtn = t && t.closest ? t.closest('.photo-cat') : null;
+    if (catBtn) {
+      var cid = catBtn.getAttribute('data-cat');
+      var panel = document.getElementById('panel-' + cid);
+      var willOpen = panel.hidden;
+      $$('.photo-panel').forEach(function (x) { x.hidden = true; });
+      $$('.photo-cat').forEach(function (x) {
+        x.classList.remove('is-open'); x.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        panel.hidden = false;
+        catBtn.classList.add('is-open');
+        catBtn.setAttribute('aria-expanded', 'true');
+      }
+      return;
+    }
+    if (t && t.closest && t.closest('.photo-collapse')) {
+      var pn = t.closest('.photo-panel');
+      pn.hidden = true;
+      $$('.photo-cat').forEach(function (x) {
+        x.classList.remove('is-open'); x.setAttribute('aria-expanded', 'false');
+      });
+      return;
+    }
+    var thumb = t && t.closest ? t.closest('.photo-thumb') : null;
+    if (thumb) {
+      var c = PHOTO_CATS[thumb.getAttribute('data-cat')];
+      showPhoto(thumb.getAttribute('data-cat'), c.keys.indexOf(thumb.getAttribute('data-photo')));
+      return;
+    }
+    if (t && t.closest && t.closest('[data-viewer-close]')) { closeViewer(); return; }
+    if (t && t.closest && t.closest('[data-viewer-prev]')) { stepPhoto(-1); return; }
+    if (t && t.closest && t.closest('[data-viewer-next]')) { stepPhoto(1); return; }
+    if (t === viewer || (t && t.classList && t.classList.contains('viewer-stage'))) { closeViewer(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!viewer || viewer.hidden) return;
+    if (e.key === 'Escape') closeViewer();
+    if (e.key === 'ArrowLeft') stepPhoto(-1);
+    if (e.key === 'ArrowRight') stepPhoto(1);
+  });
+
+  var reader = document.getElementById('essay-reader');
+  var readerImg = document.getElementById('reader-img');
+  var readerTitle = document.getElementById('reader-title');
+  function closeReader() {
+    if (!reader || reader.hidden) return;
+    reader.hidden = true;
+    readerImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function (e) {
+    var item = e.target && e.target.closest ? e.target.closest('.essay-item') : null;
+    if (item) { ensureAssets(); }
+    if (item && ESSAY_IMG && ESSAY_IMG[item.getAttribute('data-essay')]) {
+      readerTitle.textContent = item.getAttribute('data-title');
+      readerImg.alt = item.getAttribute('data-title') + ' 随笔全文';
+      readerImg.classList.toggle('is-wide', parseInt(item.getAttribute('data-essay').slice(1), 10) >= 4);
+      readerImg.src = ESSAY_IMG[item.getAttribute('data-essay')];
+      reader.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var sc = reader.querySelector('.reader-scroll');
+      if (sc) sc.scrollTop = 0;
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest('.reader-close')) { closeReader(); return; }
+    if (e.target === reader || (e.target && e.target.classList && e.target.classList.contains('reader-scroll'))) { closeReader(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReader(); });
+
+  // 核心兜底：点任何 #/ 链接都直接切视图，不依赖 hashchange、不依赖 closest
+  document.addEventListener('click', function (e) {
+    var a = up(e.target || e.srcElement, 'a[href^="#/"]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    var run = function () {
+      try {
+        if (location.hash !== h) location.hash = h;   // 保证地址栏可收藏、后退可用
+        apply();                                      // 无论 hashchange 是否派发都切
+      } catch (err) {
+        try { apply(); } catch (e2) { /* 静默 */ }
+      }
+    };
+    setTimeout(run, 0);
+  });
+  if (window.addEventListener) {
+    window.addEventListener('hashchange', apply);
+    window.addEventListener('load', apply);
+  }
+  apply();
+
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
