@@ -1421,7 +1421,17 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReader(); });
 
+  // 兜底：即使个别环境不派发 hashchange，点击也直接切一次视图
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href');
+    setTimeout(function () {
+      try { if (location.hash === h) apply(); } catch (err) { /* 不影响默认行为 */ }
+    }, 0);
+  });
   window.addEventListener('hashchange', apply);
+  window.addEventListener('load', apply);
   apply();
 
   var y = document.getElementById('year');
